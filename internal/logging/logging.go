@@ -241,6 +241,12 @@ func makeHttpRequestQueryStr(serviceName string, location string, filter types.H
 	if filter.Status != 0 {
 		qStr += fmt.Sprintf(" httpRequest.status=%d", filter.Status)
 	}
+	if !filter.StartTime.IsZero() {
+		qStr += fmt.Sprintf(" timestamp>=\"%s\"", filter.StartTime.Format("2006-01-02T15:04:05.000-0700"))
+	}
+	if !filter.EndTime.IsZero() {
+		qStr += fmt.Sprintf(" timestamp<=\"%s\"", filter.EndTime.Format("2006-01-02T15:04:05.000-0700"))
+	}
 	return qStr
 }
 

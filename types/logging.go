@@ -64,6 +64,12 @@ type HttpLogFilter struct {
 	// Status filters logs by HTTP response status code.
 	// If zero, status filtering is not applied.
 	Status int32
+	// StartTime filters logs by the log timestamp.
+	// Only logs emitted at or after this time are included.
+	StartTime time.Time
+	// EndTime filters logs by the log timestamp.
+	// Only logs emitted before this time are included.
+	EndTime time.Time
 }
 
 // HttpLogQuery represents query parameters for HTTP request log retrieval.
